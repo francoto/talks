@@ -3,7 +3,7 @@ theme: pixel
 title: "Comment améliorer la qualité logicielle dans une communauté ?"
 subtitle: "Journées Informatique IN2P3/IRFU 2026"
 author: "Tom François"
-date: 25/11/2026
+date: "2026-11-25"
 transition: slide-left
 email: tom.francois@lapp.in2p3.fr
 mdc: true
