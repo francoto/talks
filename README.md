@@ -9,7 +9,7 @@ GitHub Pages with a generated index page.
 .
 ├── ji_2026/                # one folder per presentation
 │   ├── slides.md           # deck content and metadata
-│   └── public/             # images and other static assets
+│   └── binaries/           # images and other static assets
 ├── scripts/
 │   ├── build.mjs           # builds every deck + generates dist/index.html
 │   ├── dev.mjs             # starts Slidev for one deck
@@ -22,6 +22,33 @@ GitHub Pages with a generated index page.
 
 Any top-level folder containing a `slides.md` is automatically treated as a presentation.
 `dist/`, `node_modules/`, `scripts/` and dot-directories are ignored.
+
+## Presentation assets
+
+Keep presentation assets in a `binaries/` folder next to `slides.md`. Reference them with
+paths relative to the presentation directory:
+
+```text
+my_talk/
+├── slides.md
+└── binaries/
+    └── landingpage.png
+```
+
+```yaml
+---
+layout: image
+image: ./binaries/landingpage.png
+---
+```
+
+```html
+<img src="./binaries/diagram.png" alt="Diagram" />
+```
+
+The build copies each presentation's `binaries/` directory unchanged into its generated
+folder. Assets in `public/` are copied to the root of the presentation output, but
+`binaries/` is the preferred convention for this repository.
 
 ## Requirements
 
@@ -110,7 +137,7 @@ is regenerated on each build, so there is no index to maintain by hand.
 ## Migrating existing presentations
 
 Copy an existing presentation folder into this repository as long as it contains a
-`slides.md` file. Keep its relative assets next to it or in its `public/` folder, then run:
+`slides.md` file. Keep its relative assets in a `binaries/` folder, then run:
 
 ```bash
 pnpm dev <folder-name>
